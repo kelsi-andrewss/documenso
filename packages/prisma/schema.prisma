@@ -576,6 +576,13 @@ enum RecipientRole {
   ASSISTANT
 }
 
+enum ContactRole {
+  SIGNER
+  CC
+  VIEWER
+  APPROVER
+}
+
 /// @zod.import(["import { ZRecipientAuthOptionsSchema } from '@documenso/lib/types/document-auth';"])
 model Recipient {
   id                   Int           @id @default(autoincrement())
@@ -719,8 +726,30 @@ model Organisation {
   organisationAuthenticationPortalId String                           @unique
   organisationAuthenticationPortal   OrganisationAuthenticationPortal @relation(fields: [organisationAuthenticationPortalId], references: [id])
 
+  contacts Contact[]
+
   @@index([name])
   @@index([ownerUserId])
+}
+
+model Contact {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  name    String
+  email   String
+  company String?
+  phone   String?
+  role    ContactRole @default(SIGNER)
+  notes   String?
+  tags    String[]    @default([])
+
+  organisationId String
+  organisation   Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+
+  @@unique([email, organisationId])
+  @@index([organisationId])
 }
 
 model OrganisationMember {
