@@ -1,6 +1,7 @@
 import { adminRouter } from './admin-router/router';
 import { apiTokenRouter } from './api-token-router/router';
 import { authRouter } from './auth-router/router';
+import { contactRouter } from './contact-router/router';
 import { documentRouter } from './document-router/router';
 import { embeddingPresignRouter } from './embedding-router/_router';
 import { enterpriseRouter } from './enterprise-router/router';
@@ -19,6 +20,7 @@ export const appRouter = router({
   enterprise: enterpriseRouter,
   envelope: envelopeRouter,
   auth: authRouter,
+  contact: contactRouter,
   profile: profileRouter,
   document: documentRouter,
   field: fieldRouter,
